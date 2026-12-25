@@ -1,0 +1,24 @@
+# Compiled binaries and build artifacts
+*.exe
+*.obj
+*.o
+*.pdb
+*.ilk
+*.lib
+*.dll
+*.exp
+
+# Temporary, config, and backup files
+*.tmp
+*.bak
+Ddock.ini
+dock.ini
+
+# Unrelated / excluded source files
+wifi_popup.h
+
+# IDE / Editor
+.vscode/
+.vs/
+*.user
+*.suo

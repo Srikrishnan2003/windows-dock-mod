@@ -1,0 +1,32 @@
+Windows Dock - Startup Setup (Admin PowerShell)
+===============================================
+
+Add to Startup
+--------------
+Run in an Administrator PowerShell window:
+
+$path = 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon'
+$exe  = '<PATH_TO_MAIN_EXE>'
+$cur  = (Get-ItemProperty -Path $path -Name Userinit).Userinit.TrimEnd(',')
+if ($cur -notlike "*$exe*") {
+    Set-ItemProperty -Path $path -Name Userinit -Value "$cur,$exe"
+}
+(Get-ItemProperty -Path $path -Name Userinit).Userinit
+
+
+Revoke from Startup
+-------------------
+Run in an Administrator PowerShell window:
+
+$path = 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon'
+$exe  = '<PATH_TO_MAIN_EXE>'
+$cur  = (Get-ItemProperty -Path $path -Name Userinit).Userinit
+$new  = ($cur -split ',' | Where-Object { $_ -and $_ -ne $exe }) -join ','
+Set-ItemProperty -Path $path -Name Userinit -Value "$new,"
+(Get-ItemProperty -Path $path -Name Userinit).Userinit
+
+
+Note
+----
+Replace <PATH_TO_MAIN_EXE> with the full path to main.exe, for example:
+D:\Personal apps\windows-mod\main.exe
